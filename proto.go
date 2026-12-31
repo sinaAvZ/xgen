@@ -78,6 +78,9 @@ type ComplexType struct {
 	Choice         []Choice
 	AttributeGroup []AttributeGroup
 	Mixed          bool
+
+	inlineRenamed      bool
+	originalInlineName string
 }
 
 // Group (model group) definitions are provided primarily for reference from

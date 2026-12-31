@@ -45,6 +45,8 @@ type Options struct {
 	InAttributeGroup bool
 	InPluralSequence []bool
 
+	inlineComplexTypes []inlineComplexType
+
 	SimpleType     *Stack
 	ComplexType    *Stack
 	Element        *Stack
@@ -92,6 +94,7 @@ func (opt *Options) Parse() (err error) {
 	opt.InGroup = 0
 	opt.InUnion = false
 	opt.InAttributeGroup = false
+	opt.inlineComplexTypes = nil
 
 	opt.SimpleType = NewStack()
 	opt.ComplexType = NewStack()
@@ -165,6 +168,8 @@ func (opt *Options) Parse() (err error) {
 		default:
 		}
 	}
+
+	opt.disambiguateInlineComplexTypes()
 
 	if !opt.Extract {
 		opt.ParseFileList[opt.FilePath] = true

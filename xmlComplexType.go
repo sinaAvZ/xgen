@@ -15,10 +15,19 @@ import "encoding/xml"
 func (opt *Options) OnComplexType(ele xml.StartElement, protoTree []interface{}) (err error) {
 	if opt.ComplexType.Len() > 0 {
 		e := opt.Element.Pop().(*Element)
-		opt.ComplexType.Push(&ComplexType{
+		parent := opt.ComplexType.Peek().(*ComplexType)
+		c := &ComplexType{
 			Doc:  e.Doc,
 			Name: e.Name,
-		})
+		}
+		opt.ComplexType.Push(c)
+		if _, i := findElement(e, parent.Elements); i >= 0 {
+			opt.inlineComplexTypes = append(opt.inlineComplexTypes, inlineComplexType{
+				parent: parent,
+				index:  i,
+				typ:    c,
+			})
+		}
 	}
 
 	if opt.ComplexType.Len() == 0 {
